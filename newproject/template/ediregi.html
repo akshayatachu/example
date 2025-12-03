@@ -1,0 +1,44 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% for p in i %}
+     <form action="{% url 'edit_register' p.id %}" method="post" enctype="multipart/form-data">
+        {%csrf_token %}
+
+        <label for="">Username</label>
+        <input type="text" name="username" id="username" value="{{p.username}}"><br><br>
+        <label for="">age</label>
+        <input type="number" name="age" id="age" value="{{p.age}}"><br><br>
+        <label for="">place</label>
+        <input type="text" name="place" id="place" value="{{p.place}}"><br><br>
+        <label for="male">Male</label>
+        <input type="radio" name="gender" id="male" value="male"
+         {% if p.gender == "male" %}checked{% endif %}>
+
+        <label for="female">Female</label>
+        <input type="radio" name="gender" id="female" value="female"
+        {% if p.gender == "female" %}checked{% endif %}><br><br>
+
+        <label for="">password</label>
+        <input type="password" name="password" id="password" value="{{p.password}}"><br><br>
+        <label for="">email</label>
+        <input type="email" name="email" id="email" value="{{p.email}}"><br><br>
+        <label for="">Profile photo</label>
+        <input type="file" name="image" id="image" ><br><br>
+        <input type="submit">
+     </form>
+    {% endfor %}
+
+    
+   {% for msg in messages %}
+    {% if messages %}
+    <script>alert('{{msg}}')</script>
+    {% endif %}
+    {% endfor %}
+</body>
+</html>

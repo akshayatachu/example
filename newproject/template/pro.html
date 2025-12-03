@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="{% url 'register' %}" method="post"  enctype="multipart/form-data">
+        {%csrf_token%}
+        <label for="">Username</label>
+        <input type="text" name="username" id="username"><br><br>
+        <label for="">age</label>
+        <input type="number" name="age" id="age"><br><br>
+        <label for="">place</label>
+        <input type=" text" name="place" id="place"><br><br>
+        <label for="">gender</label>
+        <label for="">Male</label>
+        <input type="radio" name="gender" id="male" value="male">
+        <label for="">female</label>
+        <input type="radio" name="gender" id="female" value="female"><br><br>
+        <label for="">password</label>
+        <input type="password" name="password" id="password"><br><br>
+        <label for="">email</label>
+        <input type="email" name="email" id="email"><br><br>
+        <label for="">Profile photo</label>
+        <input type="file" name="image" id="image"><br><br>
+        <input type="submit" >
+     </form>
+    
+       {% for msg in messages %}
+        {% if messages %}
+         <script>alert('{{msg}}')</script>
+        {% endif %}
+    {% endfor %}
+    
+        
+   <a href="{% url 'viewregister' %}">click</a><br>
+
+
+
+   <a href="{% url 'log_in' %}">login </a>
+   
+
+ 
+
+
+
+ 
+</body>
+</html>
